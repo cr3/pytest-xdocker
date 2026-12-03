@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pytest_xdocker package &mdash; pytest-xdocker 0.4.2 documentation</title>
+  <title>pytest_xdocker package &mdash; pytest-xdocker 0.5.0 documentation</title>
       <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
   <!--[if lt IE 9]>
@@ -35,7 +35,7 @@
             pytest-xdocker
           </a>
               <div class="version">
-                0.4.2
+                0.5.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -98,6 +98,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.docker.DockerText"><code class="docutils literal notranslate"><span class="pre">DockerText</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.docker.Dockerfile"><code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.docker.Dockerignore"><code class="docutils literal notranslate"><span class="pre">Dockerignore</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.docker.PullPolicy"><code class="docutils literal notranslate"><span class="pre">PullPolicy</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.docker.docker_env_type"><code class="docutils literal notranslate"><span class="pre">docker_env_type()</span></code></a></li>
 </ul>
 </li>
@@ -442,7 +443,7 @@ and those created as .cmd with Python.</p>
 <p>Docker compose server.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="pytest_xdocker.compose.ComposeServer">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pytest_xdocker.compose.</span></span><span class="sig-name descname"><span class="pre">ComposeServer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compose_files</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">180</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pytest_xdocker.compose.ComposeServer" title="Permalink to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pytest_xdocker.compose.</span></span><span class="sig-name descname"><span class="pre">ComposeServer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compose_files</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">180</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">build</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pull</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pytest_xdocker.compose.ComposeServer" title="Permalink to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#pytest_xdocker.process.ProcessServer" title="pytest_xdocker.process.ProcessServer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProcessServer</span></code></a></p>
 <p>Server for a docker compose service.</p>
 <dl class="field-list simple">
@@ -454,6 +455,11 @@ from COMPOSE_PROJECT_NAME, the compose files or their directory.</p></li>
 <li><p><strong>env_file</strong> – Optional compose env file.</p></li>
 <li><p><strong>compose_files</strong> – Optional compose files, see <cite>find_compose_files</cite>.</p></li>
 <li><p><strong>timeout</strong> – Seconds to wait for the pattern.</p></li>
+<li><p><strong>build</strong> – True to build the images first (–build), False to never
+build them (–no-build), for instance to test images built earlier,
+or None to let compose decide.</p></li>
+<li><p><strong>pull</strong> – A <cite>PullPolicy</cite>, or its value, for when to pull the images
+(–pull), or None to let compose decide.</p></li>
 </ul>
 </dd>
 </dl>
@@ -719,6 +725,23 @@ ie compose.yml then compose.override.yml.</p>
 <dt class="sig sig-object py" id="pytest_xdocker.docker.DockerComposeUpCommand.with_force_recreate">
 <span class="sig-name descname"><span class="pre">with_force_recreate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pytest_xdocker.docker.DockerComposeUpCommand.with_force_recreate" title="Permalink to this definition"></a></dt>
 <dd><p>Recreate containers even if their configuration and image haven’t changed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pytest_xdocker.docker.DockerComposeUpCommand.with_no_build">
+<span class="sig-name descname"><span class="pre">with_no_build</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pytest_xdocker.docker.DockerComposeUpCommand.with_no_build" title="Permalink to this definition"></a></dt>
+<dd><p>Don’t build images, even if they’re missing.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pytest_xdocker.docker.DockerComposeUpCommand.with_pull">
+<span class="sig-name descname"><span class="pre">with_pull</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">policy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pytest_xdocker.docker.DockerComposeUpCommand.with_pull" title="Permalink to this definition"></a></dt>
+<dd><p>Pull images before starting containers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>policy</strong> – A <cite>PullPolicy</cite>, or its value.</p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>
@@ -1321,6 +1344,28 @@ the Dockerfile.</p>
 <p>The CLI interprets the .dockerignore file as a newline-separated
 list of patterns similar to the file globs of Unix shells.</p>
 </dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pytest_xdocker.docker.PullPolicy">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pytest_xdocker.docker.</span></span><span class="sig-name descname"><span class="pre">PullPolicy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">module</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qualname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pytest_xdocker.docker.PullPolicy" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<p>When docker compose up pulls images (–pull).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pytest_xdocker.docker.PullPolicy.ALWAYS">
+<span class="sig-name descname"><span class="pre">ALWAYS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'always'</span></em><a class="headerlink" href="#pytest_xdocker.docker.PullPolicy.ALWAYS" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pytest_xdocker.docker.PullPolicy.MISSING">
+<span class="sig-name descname"><span class="pre">MISSING</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'missing'</span></em><a class="headerlink" href="#pytest_xdocker.docker.PullPolicy.MISSING" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pytest_xdocker.docker.PullPolicy.NEVER">
+<span class="sig-name descname"><span class="pre">NEVER</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'never'</span></em><a class="headerlink" href="#pytest_xdocker.docker.PullPolicy.NEVER" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Index &mdash; pytest-xdocker 0.4.2 documentation</title>
+  <title>Index &mdash; pytest-xdocker 0.5.0 documentation</title>
       <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
   <!--[if lt IE 9]>
@@ -32,7 +32,7 @@
             pytest-xdocker
           </a>
               <div class="version">
-                0.4.2
+                0.5.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -107,10 +107,12 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="pytest_xdocker.html#pytest_xdocker.lock.AlreadyLockedError">AlreadyLockedError</a>
 </li>
-      <li><a href="pytest_xdocker.html#pytest_xdocker.command.arg_type">arg_type() (in module pytest_xdocker.command)</a>
+      <li><a href="pytest_xdocker.html#pytest_xdocker.docker.PullPolicy.ALWAYS">ALWAYS (pytest_xdocker.docker.PullPolicy attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="pytest_xdocker.html#pytest_xdocker.command.arg_type">arg_type() (in module pytest_xdocker.command)</a>
+</li>
       <li><a href="pytest_xdocker.html#pytest_xdocker.retry.Calling.args">args (pytest_xdocker.retry.Calling attribute)</a>
 </li>
       <li><a href="pytest_xdocker.html#pytest_xdocker.command.args_type">args_type() (in module pytest_xdocker.command)</a>
@@ -439,6 +441,8 @@
 </li>
       <li><a href="pytest_xdocker.html#pytest_xdocker.lock.MemoryLock">MemoryLock (class in pytest_xdocker.lock)</a>
 </li>
+      <li><a href="pytest_xdocker.html#pytest_xdocker.docker.PullPolicy.MISSING">MISSING (pytest_xdocker.docker.PullPolicy attribute)</a>
+</li>
       <li>
     module
 
@@ -486,6 +490,8 @@
         <li><a href="pytest_xdocker.html#pytest_xdocker.docker.DockerImageTag.name">(pytest_xdocker.docker.DockerImageTag attribute)</a>
 </li>
       </ul></li>
+      <li><a href="pytest_xdocker.html#pytest_xdocker.docker.PullPolicy.NEVER">NEVER (pytest_xdocker.docker.PullPolicy attribute)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="pytest_xdocker.html#pytest_xdocker.lock.NotLockedError">NotLockedError</a>
@@ -547,6 +553,8 @@
       <li><a href="pytest_xdocker.html#pytest_xdocker.process.ProcessServer">ProcessServer (class in pytest_xdocker.process)</a>
 </li>
       <li><a href="pytest_xdocker.html#pytest_xdocker.docker.DockerCommand.pull">pull() (pytest_xdocker.docker.DockerCommand method)</a>
+</li>
+      <li><a href="pytest_xdocker.html#pytest_xdocker.docker.PullPolicy">PullPolicy (class in pytest_xdocker.docker)</a>
 </li>
       <li><a href="pytest_xdocker.html#pytest_xdocker.fixtures.pytest_addoption">pytest_addoption() (in module pytest_xdocker.fixtures)</a>
 </li>
@@ -832,19 +840,21 @@
 </li>
       <li><a href="pytest_xdocker.html#pytest_xdocker.docker.Dockerfile.with_instruction">with_instruction() (pytest_xdocker.docker.Dockerfile method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="pytest_xdocker.html#pytest_xdocker.docker.DockerExecCommand.with_interactive">with_interactive() (pytest_xdocker.docker.DockerExecCommand method)</a>
 
       <ul>
         <li><a href="pytest_xdocker.html#pytest_xdocker.docker.DockerRunCommand.with_interactive">(pytest_xdocker.docker.DockerRunCommand method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="pytest_xdocker.html#pytest_xdocker.docker.DockerText.with_line">with_line() (pytest_xdocker.docker.DockerText method)</a>
 </li>
       <li><a href="pytest_xdocker.html#pytest_xdocker.docker.DockerRunCommand.with_link">with_link() (pytest_xdocker.docker.DockerRunCommand method)</a>
 </li>
       <li><a href="pytest_xdocker.html#pytest_xdocker.docker.DockerRunCommand.with_name">with_name() (pytest_xdocker.docker.DockerRunCommand method)</a>
+</li>
+      <li><a href="pytest_xdocker.html#pytest_xdocker.docker.DockerComposeUpCommand.with_no_build">with_no_build() (pytest_xdocker.docker.DockerComposeUpCommand method)</a>
 </li>
       <li><a href="pytest_xdocker.html#pytest_xdocker.docker.DockerComposeBuildCommand.with_no_cache">with_no_cache() (pytest_xdocker.docker.DockerComposeBuildCommand method)</a>
 </li>
@@ -864,6 +874,8 @@
 
       <ul>
         <li><a href="pytest_xdocker.html#pytest_xdocker.docker.DockerComposeBuildCommand.with_pull">(pytest_xdocker.docker.DockerComposeBuildCommand method)</a>
+</li>
+        <li><a href="pytest_xdocker.html#pytest_xdocker.docker.DockerComposeUpCommand.with_pull">(pytest_xdocker.docker.DockerComposeUpCommand method)</a>
 </li>
       </ul></li>
       <li><a href="pytest_xdocker.html#pytest_xdocker.docker.DockerRunCommand.with_remove">with_remove() (pytest_xdocker.docker.DockerRunCommand method)</a>
