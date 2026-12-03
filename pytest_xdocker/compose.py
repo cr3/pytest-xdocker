@@ -4,7 +4,7 @@ import json
 from contextlib import contextmanager
 from pathlib import Path
 
-from pytest_xdocker.docker import DockerContainer, docker
+from pytest_xdocker.docker import DockerContainer, PullPolicy, docker
 from pytest_xdocker.process import ProcessData, ProcessServer
 from pytest_xdocker.xdocker import xdocker
 
@@ -40,11 +40,9 @@ class ComposeServer(ProcessServer):
     :param build: True to build the images first (--build), False to never
         build them (--no-build), for instance to test images built earlier,
         or None to let compose decide.
-    :param pull: When to pull the images: always, missing or never (--pull),
-        or None to let compose decide.
+    :param pull: A `PullPolicy`, or its value, for when to pull the images
+        (--pull), or None to let compose decide.
     """
-
-    PULL_POLICIES = ("always", "missing", "never")
 
     def __init__(
         self,
@@ -59,15 +57,13 @@ class ComposeServer(ProcessServer):
     ):
         """Init."""
         super().__init__(**kwargs)
-        if pull is not None and pull not in self.PULL_POLICIES:
-            raise ValueError(f"pull must be one of {', '.join(self.PULL_POLICIES)}, got: {pull!r}")
         self.pattern = pattern
         self.project = project
         self.env_file = env_file
         self.compose_files = compose_files
         self.timeout = timeout
         self.build = build
-        self.pull = pull
+        self.pull = None if pull is None else PullPolicy(pull)
         self.recreate = False
 
     def __repr__(self):
