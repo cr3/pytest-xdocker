@@ -272,8 +272,6 @@ class DockerComposeUpCommand(Command):
 
         :param policy: A `PullPolicy`, or its value.
         """
-        # One argument: xdocker up takes the arguments without a leading dash
-        # for services.
         return self.with_optionals(f"--pull={PullPolicy(policy)}")
 
     with_force_recreate = OptionalArg("--force-recreate")
