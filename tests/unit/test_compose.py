@@ -4,7 +4,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from pytest_xdocker.compose import ComposeServer, find_compose_files
+from pytest_xdocker.compose import ComposeServer, PullPolicy, find_compose_files
 from pytest_xdocker.xdocker import xdocker
 
 
@@ -80,3 +80,49 @@ def test_compose_server_prepare_func_default_project():
     result = server.prepare_func(Mock(basename="svc"))
 
     assert "--project-name" not in result.args
+
+
+@pytest.mark.parametrize(
+    "build, pull, expected",
+    [
+        (True, None, ["--build"]),
+        (False, None, ["--no-build"]),
+        (None, None, []),
+        (False, PullPolicy.MISSING, ["--no-build", "--pull=missing"]),
+        (True, PullPolicy.ALWAYS, ["--build", "--pull=always"]),
+        (None, PullPolicy.NEVER, ["--pull=never"]),
+        (False, "missing", ["--no-build", "--pull=missing"]),
+    ],
+)
+def test_compose_server_prepare_func_build_pull(build, pull, expected):
+    """Preparing a compose server should build and pull as asked, with a policy or its value."""
+    server = ComposeServer("ready", project="p", build=build, pull=pull)
+
+    result = server.prepare_func(Mock(basename="svc"))
+
+    assert list(result.args) == [*xdocker.compose(), "--project-name", "p", "up", *expected, "svc"]
+
+
+def test_compose_server_prepare_func_recreate_no_build():
+    """Preparing a compose server to restart without building should keep --no-build."""
+    server = ComposeServer("ready", project="p", build=False, pull=PullPolicy.MISSING)
+    server.recreate = True
+
+    result = server.prepare_func(Mock(basename="svc"))
+
+    assert list(result.args) == [
+        *xdocker.compose(),
+        "--project-name", "p",
+        "up",
+        "--no-build",
+        "--pull=missing",
+        "--force-recreate",
+        "--no-deps",
+        "svc",
+    ]
+
+
+def test_compose_server_invalid_pull():
+    """A compose server should reject an unknown pull policy."""
+    with pytest.raises(ValueError, match="is not a valid PullPolicy"):
+        ComposeServer("ready", pull="sometimes")

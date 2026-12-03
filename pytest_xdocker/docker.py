@@ -12,6 +12,7 @@ from abc import ABCMeta, abstractmethod
 from collections import UserDict
 from collections.abc import Iterable
 from contextlib import suppress
+from enum import StrEnum
 from pathlib import Path
 from subprocess import CalledProcessError, run
 
@@ -249,11 +250,29 @@ class DockerComposeRunCommand(DockerRunCommand):
     """Build image before starting container."""
 
 
+class PullPolicy(StrEnum):
+    """When docker compose up pulls images (--pull)."""
+
+    ALWAYS = "always"
+    MISSING = "missing"
+    NEVER = "never"
+
+
 class DockerComposeUpCommand(Command):
     """Shortcut for "docker compose up"."""
 
     with_build = OptionalArg("--build")
     """Build images before starting containers."""
+
+    with_no_build = OptionalArg("--no-build")
+    """Don't build images, even if they're missing."""
+
+    def with_pull(self, policy):
+        """Pull images before starting containers.
+
+        :param policy: A `PullPolicy`, or its value.
+        """
+        return self.with_optionals(f"--pull={PullPolicy(policy)}")
 
     with_force_recreate = OptionalArg("--force-recreate")
     """Recreate containers even if their configuration and image haven't changed."""
