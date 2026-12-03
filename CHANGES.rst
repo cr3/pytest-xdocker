@@ -1,8 +1,7 @@
 Version 0.5.0
 -------------
 
--   Add build and pull to ComposeServer, for instance to test images built
-    earlier with build=False and pull=PullPolicy.MISSING.
+-   Add build and pull to ComposeServer.
 
 Version 0.4.2
 -------------
