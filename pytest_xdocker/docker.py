@@ -255,6 +255,18 @@ class DockerComposeUpCommand(Command):
     with_build = OptionalArg("--build")
     """Build images before starting containers."""
 
+    with_no_build = OptionalArg("--no-build")
+    """Don't build images, even if they're missing."""
+
+    def with_pull(self, policy):
+        """Pull images before starting containers.
+
+        :param policy: When to pull: always, missing or never.
+        """
+        # One argument: xdocker up takes the arguments without a leading dash
+        # for services.
+        return self.with_optionals(f"--pull={policy}")
+
     with_force_recreate = OptionalArg("--force-recreate")
     """Recreate containers even if their configuration and image haven't changed."""
 

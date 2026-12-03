@@ -37,16 +37,37 @@ class ComposeServer(ProcessServer):
     :param env_file: Optional compose env file.
     :param compose_files: Optional compose files, see `find_compose_files`.
     :param timeout: Seconds to wait for the pattern.
+    :param build: True to build the images first (--build), False to never
+        build them (--no-build), for instance to test images built earlier,
+        or None to let compose decide.
+    :param pull: When to pull the images: always, missing or never (--pull),
+        or None to let compose decide.
     """
 
-    def __init__(self, pattern, project=None, env_file=None, compose_files=None, timeout=180, **kwargs):
+    PULL_POLICIES = ("always", "missing", "never")
+
+    def __init__(
+        self,
+        pattern,
+        project=None,
+        env_file=None,
+        compose_files=None,
+        timeout=180,
+        build=True,
+        pull=None,
+        **kwargs,
+    ):
         """Init."""
         super().__init__(**kwargs)
+        if pull is not None and pull not in self.PULL_POLICIES:
+            raise ValueError(f"pull must be one of {', '.join(self.PULL_POLICIES)}, got: {pull!r}")
         self.pattern = pattern
         self.project = project
         self.env_file = env_file
         self.compose_files = compose_files
         self.timeout = timeout
+        self.build = build
+        self.pull = pull
         self.recreate = False
 
     def __repr__(self):
@@ -70,7 +91,13 @@ class ComposeServer(ProcessServer):
 
     def prepare_func(self, controldir):
         """Prepare the function to run the compose service."""
-        command = self.compose().up(controldir.basename).with_build()
+        command = self.compose().up(controldir.basename)
+        if self.build is True:
+            command = command.with_build()
+        elif self.build is False:
+            command = command.with_no_build()
+        if self.pull is not None:
+            command = command.with_pull(self.pull)
         if self.recreate:
             command = command.with_force_recreate().with_optionals("--no-deps")
 
