@@ -11,7 +11,7 @@ requires-python = ">=3.11,<4.0"
 dependencies = [
     "attrs>=25.3.0",
     "netifaces2>=0.0.22",
-    "psutil>=6.1.1",
+    "psutil>=6.1.1,!=7.2.2",
     "pyhamcrest>=2.1.0",
     "pytest>=9.0.0",
     "pytest-cache>=1.0",

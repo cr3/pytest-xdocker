@@ -1,3 +1,8 @@
+Version 0.5.1
+-------------
+
+-   Exclude psutil 7.2.2.
+
 Version 0.5.0
 -------------
 
