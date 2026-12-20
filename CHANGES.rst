@@ -1,3 +1,8 @@
+Version 0.6.0
+-------------
+
+-   Add get_open_subnet.
+
 Version 0.5.1
 -------------
 
