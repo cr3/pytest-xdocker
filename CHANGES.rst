@@ -1,3 +1,8 @@
+Version 0.6.1
+-------------
+
+-   Return the subnet of an existing network from get_open_subnet.
+
 Version 0.6.0
 -------------
 
