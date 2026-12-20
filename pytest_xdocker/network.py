@@ -42,23 +42,33 @@ def get_open_port():
     return port
 
 
-def get_open_subnet(prefixlen=24):
+def _ipv4_subnet(name):
+    output = docker.command("network").with_positionals(
+        "inspect", "--format", "{{range .IPAM.Config}}{{.Subnet}} {{end}}", name,
+    ).execute()
+    return next(s for s in map(ip_network, output.split()) if s.version == 4)
+
+
+def get_open_subnet(prefixlen=24, network=None):
     """Get an unused IPv4 subnet for a docker network.
 
     Docker allocates a probe network from its address pools, which skip
     the subnets of existing networks, and this returns the first subnet
     of `prefixlen` in it. Like get_open_port, another network could take
     the subnet before the consumer creates its own.
-    """
-    name = f"pytest-xdocker-{uuid4().hex}"
-    network = docker.command("network")
-    network.with_positionals("create", name).execute()
-    try:
-        output = network.with_positionals(
-            "inspect", "--format", "{{range .IPAM.Config}}{{.Subnet}} {{end}}", name,
-        ).execute()
-    finally:
-        network.with_positionals("rm", name).execute()
 
-    subnet = next(s for s in map(ip_network, output.split()) if s.version == 4)
+    When `network` already exists, this returns its subnet instead, so a
+    stack left running by an earlier session keeps its addresses.
+    """
+    networks = docker.command("network")
+    if network and networks.with_positionals("ls", "--quiet", "--filter", f"name=^{network}$").execute().strip():
+        return _ipv4_subnet(network)
+
+    name = f"pytest-xdocker-{uuid4().hex}"
+    networks.with_positionals("create", name).execute()
+    try:
+        subnet = _ipv4_subnet(name)
+    finally:
+        networks.with_positionals("rm", name).execute()
+
     return next(subnet.subnets(new_prefix=prefixlen))
