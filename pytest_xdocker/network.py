@@ -1,8 +1,12 @@
 """Networking tools."""
 
 import socket
+from ipaddress import ip_network
+from uuid import uuid4
 
 import netifaces
+
+from pytest_xdocker.docker import docker
 
 
 def get_host_ip():
@@ -36,3 +40,25 @@ def get_open_port():
     port = s.getsockname()[1]
     s.close()
     return port
+
+
+def get_open_subnet(prefixlen=24):
+    """Get an unused IPv4 subnet for a docker network.
+
+    Docker allocates a probe network from its address pools, which skip
+    the subnets of existing networks, and this returns the first subnet
+    of `prefixlen` in it. Like get_open_port, another network could take
+    the subnet before the consumer creates its own.
+    """
+    name = f"pytest-xdocker-{uuid4().hex}"
+    network = docker.command("network")
+    network.with_positionals("create", name).execute()
+    try:
+        output = network.with_positionals(
+            "inspect", "--format", "{{range .IPAM.Config}}{{.Subnet}} {{end}}", name,
+        ).execute()
+    finally:
+        network.with_positionals("rm", name).execute()
+
+    subnet = next(s for s in map(ip_network, output.split()) if s.version == 4)
+    return next(subnet.subnets(new_prefix=prefixlen))
