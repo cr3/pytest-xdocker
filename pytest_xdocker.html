@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pytest_xdocker package &mdash; pytest-xdocker 0.6.0 documentation</title>
+  <title>pytest_xdocker package &mdash; pytest-xdocker 0.6.1 documentation</title>
       <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
   <!--[if lt IE 9]>
@@ -35,7 +35,7 @@
             pytest-xdocker
           </a>
               <div class="version">
-                0.6.0
+                0.6.1
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -1575,12 +1575,14 @@ this is just for test fixtures I’m not worrying about that.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pytest_xdocker.network.get_open_subnet">
-<span class="sig-prename descclassname"><span class="pre">pytest_xdocker.network.</span></span><span class="sig-name descname"><span class="pre">get_open_subnet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefixlen</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">24</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pytest_xdocker.network.get_open_subnet" title="Permalink to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">pytest_xdocker.network.</span></span><span class="sig-name descname"><span class="pre">get_open_subnet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefixlen</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">24</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">network</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pytest_xdocker.network.get_open_subnet" title="Permalink to this definition"></a></dt>
 <dd><p>Get an unused IPv4 subnet for a docker network.</p>
 <p>Docker allocates a probe network from its address pools, which skip
 the subnets of existing networks, and this returns the first subnet
 of <cite>prefixlen</cite> in it. Like get_open_port, another network could take
 the subnet before the consumer creates its own.</p>
+<p>When <cite>network</cite> already exists, this returns its subnet instead, so a
+stack left running by an earlier session keeps its addresses.</p>
 </dd></dl>
 
 </section>
