@@ -2,12 +2,23 @@
 
 from functools import partial
 
+import pytest
+
 from pytest_xdocker.cache import NullCache
 from pytest_xdocker.compose import ComposeServer, find_compose_files
+from pytest_xdocker.docker import docker
 from pytest_xdocker.process import Process, ProcessConfig
 
 
-def test_compose_server_run(tmp_path, unique):
+@pytest.fixture
+def project(unique):
+    """Unique compose project, taken down after the test."""
+    name = unique("text")
+    yield name
+    docker.compose().with_project_name(name).with_positionals("down", "--volumes", "--timeout", "0").execute()
+
+
+def test_compose_server_run(tmp_path, project):
     """Running a compose server should yield the running container."""
     (tmp_path / "compose.yml").write_text(
         "services:\n"
@@ -18,7 +29,7 @@ def test_compose_server_run(tmp_path, unique):
     process = Process(config=ProcessConfig(cache=NullCache()))
     server = ComposeServer(
         "ready",
-        project=unique("text"),
+        project=project,
         compose_files=find_compose_files(tmp_path),
         process=process,
     )
@@ -28,7 +39,7 @@ def test_compose_server_run(tmp_path, unique):
         assert container.ip
 
 
-def test_compose_server_keeps_dependency(tmp_path, unique):
+def test_compose_server_keeps_dependency(tmp_path, project):
     """Starting a service should not replace a running dependency."""
     (tmp_path / "compose.yml").write_text(
         "services:\n"
@@ -44,7 +55,7 @@ def test_compose_server_keeps_dependency(tmp_path, unique):
     process = Process(config=ProcessConfig(cache=NullCache()))
     server = partial(
         ComposeServer,
-        project=unique("text"),
+        project=project,
         compose_files=find_compose_files(tmp_path),
         process=process,
     )
@@ -58,7 +69,7 @@ def test_compose_server_keeps_dependency(tmp_path, unique):
             assert dependency.inspect.get("Id") == dependency_id
 
 
-def test_compose_server_after_restart(tmp_path, unique):
+def test_compose_server_after_restart(tmp_path, project):
     """Starting a service should follow its logs across restarts."""
     (tmp_path / "compose.yml").write_text(
         "services:\n"
@@ -70,7 +81,7 @@ def test_compose_server_after_restart(tmp_path, unique):
     process = Process(config=ProcessConfig(cache=NullCache()))
     server = ComposeServer(
         "flaky ready",
-        project=unique("text"),
+        project=project,
         compose_files=find_compose_files(tmp_path),
         process=process,
         timeout=30,
@@ -81,7 +92,7 @@ def test_compose_server_after_restart(tmp_path, unique):
         assert container.inspect.get("RestartCount") == 1
 
 
-def test_compose_server_restart(tmp_path, unique):
+def test_compose_server_restart(tmp_path, project):
     """Restarting a service should recreate its container."""
     (tmp_path / "compose.yml").write_text(
         "services:\n"
@@ -93,7 +104,7 @@ def test_compose_server_restart(tmp_path, unique):
     process = Process(config=ProcessConfig(cache=NullCache()))
     server = ComposeServer(
         "restartable ready",
-        project=unique("text"),
+        project=project,
         compose_files=find_compose_files(tmp_path),
         process=process,
     )
