@@ -4,6 +4,7 @@ from contextlib import contextmanager, suppress
 from subprocess import CalledProcessError
 
 import psutil
+import pytest
 from hamcrest import equal_to_ignoring_whitespace
 
 from pytest_xdocker.docker import DockerContainer, DockerInspect, docker
@@ -13,7 +14,7 @@ from pytest_xdocker.process import (
     ProcessStarter,
 )
 from pytest_xdocker.retry import retry
-from pytest_xdocker.xdocker import xdocker
+from pytest_xdocker.xdocker import main, xdocker
 
 
 @contextmanager
@@ -107,3 +108,11 @@ def test_stop_container(tmp_path, unique):
 
         container.start()
         assert parent.status() != psutil.STATUS_ZOMBIE
+
+
+def test_main_reports_compose_output(tmp_path, capsys):
+    """When compose fails, main reports compose's own output."""
+    with pytest.raises(SystemExit):
+        main(["compose", "--file", str(tmp_path / "missing.yml"), "up", "service"])
+
+    assert "no such file or directory" in capsys.readouterr().err

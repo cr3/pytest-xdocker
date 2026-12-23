@@ -202,6 +202,8 @@ def main(argv=None):
 
     try:
         name = retry(docker_call, *args).until(is_not(None), tries=10)
+    except CalledProcessError as error:
+        parser.error(f"{error}\n{error.output}")
     except Exception as error:
         parser.error(str(error))
 
