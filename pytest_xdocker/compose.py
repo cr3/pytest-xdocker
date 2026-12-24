@@ -12,13 +12,13 @@ from pytest_xdocker.xdocker import xdocker
 COMPOSE_FILENAMES = ["docker-compose.yml", "compose.yaml", "compose.yml"]
 
 
-def get_compose_project(directory, suffix="test"):
+def get_compose_project_name(directory, suffix="test"):
     """Compose project name for the tests of the checkout in directory.
 
     The directory's name, in the characters compose accepts, so checkouts
     don't share containers.
 
-    >>> get_compose_project("/src/taramail.bak")
+    >>> get_compose_project_name("/src/taramail.bak")
     'taramail-bak-test'
     """
     name = re.sub(r"[^a-z0-9_-]", "-", Path(directory).name.lower()).lstrip("-_")

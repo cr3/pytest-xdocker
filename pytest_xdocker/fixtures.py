@@ -2,14 +2,14 @@
 
 import pytest
 
-from pytest_xdocker.compose import get_compose_project
+from pytest_xdocker.compose import get_compose_project_name
 from pytest_xdocker.process import Process, get_root_dir
 
 
 @pytest.fixture(scope="session")
-def compose_project(request):
+def compose_project_name(request):
     """Compose project name for the tests of this checkout, like taramail-test."""
-    return get_compose_project(get_root_dir(request.config))
+    return get_compose_project_name(get_root_dir(request.config))
 
 
 @pytest.fixture(scope="session")
