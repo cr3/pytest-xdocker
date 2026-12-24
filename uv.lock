@@ -973,9 +973,12 @@ dependencies = [
 
 [package.optional-dependencies]
 check = [
+    { name = "coverage" },
     { name = "mypy" },
+    { name = "pytest-unique" },
     { name = "ruff" },
     { name = "types-psutil" },
+    { name = "yarl" },
 ]
 docs = [
     { name = "sphinx" },
@@ -991,6 +994,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "attrs", specifier = ">=25.3.0" },
+    { name = "coverage", marker = "extra == 'check'", specifier = ">=7.2.3,<8.0.0" },
     { name = "coverage", marker = "extra == 'test'", specifier = ">=7.2.3,<8.0.0" },
     { name = "mypy", marker = "extra == 'check'", specifier = ">=2.5.0,<3.0.0" },
     { name = "netifaces2", specifier = ">=0.0.22" },
@@ -998,6 +1002,7 @@ requires-dist = [
     { name = "pyhamcrest", specifier = ">=2.1.0" },
     { name = "pytest", specifier = ">=9.0.0" },
     { name = "pytest-cache", specifier = ">=1.0" },
+    { name = "pytest-unique", marker = "extra == 'check'", specifier = ">=0.1.7,<1.0.0" },
     { name = "pytest-unique", marker = "extra == 'test'", specifier = ">=0.1.7,<1.0.0" },
     { name = "pytest-xprocess", specifier = ">=1.0.2" },
     { name = "ruff", marker = "extra == 'check'", specifier = ">=0.9.0,<1.0.0" },
@@ -1005,6 +1010,7 @@ requires-dist = [
     { name = "sphinx-rtd-theme", marker = "extra == 'docs'", specifier = ">=1.2.0,<2.0.0" },
     { name = "sphinxcontrib-log-cabinet", marker = "extra == 'docs'", specifier = ">=1.0.1,<2.0.0" },
     { name = "types-psutil", marker = "extra == 'check'", specifier = ">=7.2.2.20261223" },
+    { name = "yarl", marker = "extra == 'check'", specifier = ">=1.18.3,<2.0.0" },
     { name = "yarl", marker = "extra == 'test'", specifier = ">=1.18.3,<2.0.0" },
 ]
 provides-extras = ["check", "docs", "test"]
