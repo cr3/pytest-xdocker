@@ -2,6 +2,7 @@ Version 0.6.3
 -------------
 
 -   Ship type hints with a py.typed marker, and type check with mypy.
+-   Add get_compose_project_name and the compose_project_name fixture.
 
 Version 0.6.2
 -------------
