@@ -72,8 +72,8 @@ class FileLock(BaseLock):
     :param lockfile: Path to the lock file.
     """
 
-    _lockfile = field(converter=str)
-    _lockfd = field(default=None)
+    _lockfile: str = field(converter=str)
+    _lockfd: int | None = field(default=None)
 
     @property
     def is_locked(self):

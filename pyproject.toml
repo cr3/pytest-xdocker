@@ -27,7 +27,9 @@ test = [
 ]
 
 check = [
+    "mypy>=2.5.0,<3.0.0",
     "ruff>=0.9.0,<1.0.0",
+    "types-psutil>=7.2.2.20261223",
 ]
 
 docs = [
@@ -133,3 +135,10 @@ parallel = true
 source = [
     "pytest_xdocker",
 ]
+
+[tool.mypy]
+files = ["pytest_xdocker", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["py.*", "pytest_cache.*", "xprocess.*"]
+ignore_missing_imports = true
