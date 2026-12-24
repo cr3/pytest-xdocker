@@ -1,3 +1,8 @@
+Version 0.6.3
+-------------
+
+-   Ship type hints with a py.typed marker, and type check with mypy.
+
 Version 0.6.2
 -------------
 

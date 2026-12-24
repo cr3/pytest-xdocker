@@ -10,8 +10,10 @@ Here is an example of using the retry function:
 
 import re
 from abc import ABCMeta, abstractmethod
+from collections.abc import Callable
 from functools import wraps
 from time import sleep
+from typing import Any
 
 from attrs import define, field
 from hamcrest import (
@@ -61,10 +63,10 @@ NEVER = object()
 class Calling:
     """Function call configuration that can be repeated."""
 
-    func = field()
-    args = field(factory=tuple)
-    kwargs = field(factory=dict)
-    returned = field(default=NEVER)
+    func: Callable[..., Any] = field()
+    args: tuple[Any, ...] = field(factory=tuple)
+    kwargs: dict[str, Any] = field(factory=dict)
+    returned: Any = field(default=NEVER)
 
     def __call__(self):
         """Invoke the configured function."""

@@ -599,7 +599,7 @@ class DockerNetworkInspect(DockerInspect):
 class DockerText(Iterable):
     """Tool to write a text file."""
 
-    _lines = field(factory=list, init=False)
+    _lines: list[str] = field(factory=list, init=False)
 
     def __iter__(self):
         return iter(self._lines)

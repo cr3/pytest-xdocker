@@ -3,7 +3,9 @@
 import codecs
 import json
 from abc import ABCMeta, abstractmethod
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 from attrs import define, field
 
@@ -43,9 +45,9 @@ class FileCache(Cache):
     :param decode: Decoding function, defaults to `cache_decode`
     """
 
-    _cachedir = field(converter=Path)
-    encode = field(default=cache_encode)
-    decode = field(default=cache_decode)
+    _cachedir: Path = field(converter=Path)
+    encode: Callable[[Any], str] = field(default=cache_encode)
+    decode: Callable[[str], Any] = field(default=cache_decode)
 
     def _get_value_path(self, key):
         path = self._cachedir / "v" / key
@@ -72,7 +74,7 @@ class FileCache(Cache):
 class MemoryCache(Cache):
     """Memory cache."""
 
-    _memory = field(factory=dict)
+    _memory: dict[str, Any] = field(factory=dict)
 
     def get(self, key, default):
         """Read from dict."""

@@ -28,10 +28,10 @@ from attrs import define, evolve, field
 class Command(Iterable):
     """Manages a shell command."""
 
-    _command = field(converter=str)
-    _parent = field(default=iter(()))
-    _positionals = field(factory=list)
-    _optionals = field(factory=list)
+    _command: str = field(converter=str)
+    _parent: Iterable[str] = field(default=iter(()))
+    _positionals: list[str] = field(factory=list)
+    _optionals: list[str] = field(factory=list)
 
     def __eq__(self, other):
         return list(self) == other
