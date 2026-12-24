@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pytest_xdocker package &mdash; pytest-xdocker 0.6.1 documentation</title>
+  <title>pytest_xdocker package &mdash; pytest-xdocker 0.6.2 documentation</title>
       <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
   <!--[if lt IE 9]>
@@ -35,7 +35,7 @@
             pytest-xdocker
           </a>
               <div class="version">
-                0.6.1
+                0.6.2
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -131,6 +131,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.process.ProcessData"><code class="docutils literal notranslate"><span class="pre">ProcessData</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.process.ProcessInfo"><code class="docutils literal notranslate"><span class="pre">ProcessInfo</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.process.ProcessServer"><code class="docutils literal notranslate"><span class="pre">ProcessServer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.process.ProcessStarterUntilExit"><code class="docutils literal notranslate"><span class="pre">ProcessStarterUntilExit</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.process.get_process_dir"><code class="docutils literal notranslate"><span class="pre">get_process_dir()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.process.get_root_dir"><code class="docutils literal notranslate"><span class="pre">get_root_dir()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.process.pytest_cache_config_compat"><code class="docutils literal notranslate"><span class="pre">pytest_cache_config_compat</span></code></a></li>
@@ -1708,6 +1709,19 @@ None to look in the process config.</p></li>
 </ul>
 </dd>
 </dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pytest_xdocker.process.ProcessStarterUntilExit">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pytest_xdocker.process.</span></span><span class="sig-name descname"><span class="pre">ProcessStarterUntilExit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">control_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">process</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pytest_xdocker.process.ProcessStarterUntilExit" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ProcessStarter</span></code></p>
+<p>ProcessStarter that stops waiting for its pattern once the process exits.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pytest_xdocker.process.ProcessStarterUntilExit.get_lines">
+<span class="sig-name descname"><span class="pre">get_lines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">log_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pytest_xdocker.process.ProcessStarterUntilExit.get_lines" title="Permalink to this definition"></a></dt>
+<dd><p>Read lines like xprocess, but raise when the process has exited.</p>
 </dd></dl>
 
 </dd></dl>
