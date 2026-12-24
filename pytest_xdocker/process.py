@@ -108,6 +108,18 @@ class ProcessConfig:
         sys.stderr.write(string)
 
 
+class ProcessStarterUntilExit(ProcessStarter):
+    """ProcessStarter that stops waiting for its pattern once the process exits."""
+
+    def get_lines(self, log_file):
+        """Read lines like xprocess, but raise when the process has exited."""
+        info = XProcessInfo(self.control_dir.dirpath(), self.control_dir.basename)
+        for line in super().get_lines(log_file):
+            if not line and not info.isrunning():
+                raise RuntimeError(f"Process exited before its output matched {self.pattern!r}")
+            yield line
+
+
 class ProcessInfo(XProcessInfo):
     """XProcessInfo with better kill/running methods."""
 
@@ -244,7 +256,7 @@ class ProcessServer(metaclass=ABCMeta):
         def prepare_func(controldir, *args, **kwargs):
             process_data = self.prepare_func(controldir)
 
-            class Starter(ProcessStarter):
+            class Starter(ProcessStarterUntilExit):
                 pattern = process_data.pattern
                 args = process_data.args
                 env = process_data.env

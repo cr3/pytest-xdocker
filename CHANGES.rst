@@ -1,3 +1,9 @@
+Version 0.6.2
+-------------
+
+-   Report compose's output when xdocker fails to start a service.
+-   Stop waiting for a process's pattern once the process exits.
+
 Version 0.6.1
 -------------
 

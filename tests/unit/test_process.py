@@ -17,6 +17,7 @@ from xprocess import ProcessStarter
 from pytest_xdocker.process import (
     Process,
     ProcessConfig,
+    ProcessStarterUntilExit,
 )
 
 
@@ -53,6 +54,23 @@ def test_process_startup_failure(tmp_path, unique):
             ),
         ),
     )
+
+
+def test_process_exit_before_pattern(tmp_path, unique):
+    """If the process exits before matching its pattern, stop waiting."""
+
+    def prepare_func(controldir, *args, **kwargs):
+        class Starter(ProcessStarterUntilExit):
+            args: ClassVar = ["sh", "-c", 'echo "Failed"; exit 1']
+            pattern = "Ready!"
+            timeout = 60.0
+
+        return Starter(controldir, *args, **kwargs)
+
+    config = ProcessConfig(tmp_path)
+    process = Process(config=config)
+    with pytest.raises(RuntimeError, match="exited"):
+        process.ensure(unique("text"), prepare_func)
 
 
 def test_process_preparation_failure(tmp_path, unique):
