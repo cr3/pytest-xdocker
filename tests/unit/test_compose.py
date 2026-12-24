@@ -4,8 +4,22 @@ from unittest.mock import Mock
 
 import pytest
 
-from pytest_xdocker.compose import ComposeServer, PullPolicy, find_compose_files
+from pytest_xdocker.compose import ComposeServer, PullPolicy, find_compose_files, get_compose_project
 from pytest_xdocker.xdocker import xdocker
+
+
+@pytest.mark.parametrize(
+    "directory, expected",
+    [
+        ("/src/taramail", "taramail-test"),
+        ("/src/Taramail_SSO", "taramail_sso-test"),
+        ("/src/taramail.bak", "taramail-bak-test"),
+        ("/src/.taramail", "taramail-test"),
+    ],
+)
+def test_get_compose_project(directory, expected):
+    """The project name should be the directory's name in the characters compose accepts."""
+    assert get_compose_project(directory) == expected
 
 
 def test_find_compose_files_overrides(tmp_path):

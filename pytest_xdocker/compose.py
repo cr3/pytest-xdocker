@@ -1,6 +1,7 @@
 """Docker compose server."""
 
 import json
+import re
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -9,6 +10,19 @@ from pytest_xdocker.process import ProcessData, ProcessServer
 from pytest_xdocker.xdocker import xdocker
 
 COMPOSE_FILENAMES = ["docker-compose.yml", "compose.yaml", "compose.yml"]
+
+
+def get_compose_project(directory, suffix="test"):
+    """Compose project name for the tests of the checkout in directory.
+
+    The directory's name, in the characters compose accepts, so checkouts
+    don't share containers.
+
+    >>> get_compose_project("/src/taramail.bak")
+    'taramail-bak-test'
+    """
+    name = re.sub(r"[^a-z0-9_-]", "-", Path(directory).name.lower()).lstrip("-_")
+    return f"{name}-{suffix}"
 
 
 def find_compose_files(directory):
