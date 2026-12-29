@@ -16,14 +16,12 @@ def compose_project_name(request):
 
 
 @pytest.fixture(scope="session")
-def compose_env():
-    """Variables of the compose env file, which projects override."""
-    return {}
-
-
-@pytest.fixture(scope="session")
 def compose_env_file(compose_env, request):
-    """Compose env file of `compose_env`, kept in the pytest cache for troubleshooting."""
+    """Compose env file of `compose_env`, kept in the pytest cache for troubleshooting.
+
+    Projects define `compose_env`, a dict, since a default here would win over
+    the one from a project's own plugin.
+    """
     env_file = request.config.cache.mkdir("xdocker") / "env"
     env_file.write_text("".join(f"{k}={v}\n" for k, v in compose_env.items()))
     return env_file
