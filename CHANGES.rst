@@ -1,3 +1,8 @@
+Version 0.7.1
+-------------
+
+-   Require projects to define compose_env.
+
 Version 0.7.0
 -------------
 

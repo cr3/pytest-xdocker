@@ -10,9 +10,19 @@ pytest_plugins = ["pytester"]
 
 @pytest.fixture
 def checkout(pytester):
-    """Pytester directory as a checkout with a compose file and its override."""
+    """Pytester directory as a checkout with a compose file, its override, and a plugin defining compose_env."""
     for filename in ["config.ini", "compose.yml", "compose.prod.yml"]:
         pytester.path.joinpath(filename).touch()
+    pytester.makepyfile(
+        project="""
+        import pytest
+
+        @pytest.fixture(scope="session")
+        def compose_env():
+            return {"A": "1", "B": "2"}
+        """
+    )
+    pytester.syspathinsert()
     return pytester
 
 
@@ -27,20 +37,13 @@ def test_compose_project_name(compose_project_name, request):
 
 
 def test_compose_env_file(checkout):
-    """The compose_env_file fixture should contain the variables of compose_env."""
-    checkout.makeconftest("""
-        import pytest
-
-        @pytest.fixture(scope="session")
-        def compose_env():
-            return {"A": "1", "B": "2"}
-    """)
+    """The compose_env_file fixture should contain the variables of the project's compose_env."""
     checkout.makepyfile("""
         def test_env_file(compose_env_file):
             assert compose_env_file.read_text() == "A=1\\nB=2\\n"
     """)
 
-    checkout.runpytest_inprocess().assert_outcomes(passed=1)
+    checkout.runpytest_inprocess("-p", "project").assert_outcomes(passed=1)
 
 
 def test_compose_server(checkout):
@@ -55,7 +58,7 @@ def test_compose_server(checkout):
             assert server.pull is None
     """)
 
-    checkout.runpytest_inprocess().assert_outcomes(passed=1)
+    checkout.runpytest_inprocess("-p", "project").assert_outcomes(passed=1)
 
 
 def test_compose_server_no_build(checkout):
@@ -69,4 +72,4 @@ def test_compose_server_no_build(checkout):
             assert server.pull is PullPolicy.MISSING
     """)
 
-    checkout.runpytest_inprocess("--compose-no-build").assert_outcomes(passed=1)
+    checkout.runpytest_inprocess("-p", "project", "--compose-no-build").assert_outcomes(passed=1)
