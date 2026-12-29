@@ -1,3 +1,8 @@
+Version 0.7.0
+-------------
+
+-   Add the compose_env, compose_env_file and compose_server fixtures, and --compose-no-build.
+
 Version 0.6.3
 -------------
 
