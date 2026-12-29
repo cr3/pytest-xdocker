@@ -1,3 +1,8 @@
+Version 0.7.0
+-------------
+
+-   Add compose fixtures and --compose-no-build.
+
 Version 0.6.3
 -------------
 
