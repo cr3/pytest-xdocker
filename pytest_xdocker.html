@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pytest_xdocker package &mdash; pytest-xdocker 0.7.0 documentation</title>
+  <title>pytest_xdocker package &mdash; pytest-xdocker 0.7.1 documentation</title>
       <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
   <!--[if lt IE 9]>
@@ -35,7 +35,7 @@
             pytest-xdocker
           </a>
               <div class="version">
-                0.7.0
+                0.7.1
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -104,7 +104,6 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#module-pytest_xdocker.fixtures">pytest_xdocker.fixtures module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.fixtures.compose_env"><code class="docutils literal notranslate"><span class="pre">compose_env()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.fixtures.compose_env_file"><code class="docutils literal notranslate"><span class="pre">compose_env_file()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.fixtures.compose_project_name"><code class="docutils literal notranslate"><span class="pre">compose_project_name()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pytest_xdocker.fixtures.compose_server"><code class="docutils literal notranslate"><span class="pre">compose_server()</span></code></a></li>
@@ -1407,15 +1406,11 @@ list of patterns similar to the file globs of Unix shells.</p>
 <span id="pytest-xdocker-fixtures-module"></span><h2>pytest_xdocker.fixtures module<a class="headerlink" href="#module-pytest_xdocker.fixtures" title="Permalink to this heading"></a></h2>
 <p>XProcess fixtures.</p>
 <dl class="py function">
-<dt class="sig sig-object py" id="pytest_xdocker.fixtures.compose_env">
-<span class="sig-prename descclassname"><span class="pre">pytest_xdocker.fixtures.</span></span><span class="sig-name descname"><span class="pre">compose_env</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pytest_xdocker.fixtures.compose_env" title="Permalink to this definition"></a></dt>
-<dd><p>Variables of the compose env file, which projects override.</p>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="pytest_xdocker.fixtures.compose_env_file">
 <span class="sig-prename descclassname"><span class="pre">pytest_xdocker.fixtures.</span></span><span class="sig-name descname"><span class="pre">compose_env_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">compose_env</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pytest_xdocker.fixtures.compose_env_file" title="Permalink to this definition"></a></dt>
 <dd><p>Compose env file of <cite>compose_env</cite>, kept in the pytest cache for troubleshooting.</p>
+<p>Projects define <cite>compose_env</cite>, a dict, since a default here would win over
+the one from a project’s own plugin.</p>
 </dd></dl>
 
 <dl class="py function">
